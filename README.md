@@ -1,8 +1,33 @@
-# Optimized Statistical NBA Tool
+# PropAnalytics
 
-A Flask-based web application that helps NBA fans evaluate single-game player prop bets by combining live betting odds with historical performance data. The app pulls current player props from The Odds API, fetches recent game logs from the public NBA Stats endpoints, and computes a hit rate (how often a player has cleared a given prop line over their last N games) plus a short-term trend direction. Results are surfaced through three pages: a homepage prop screener with filterable results, a per-game view showing all props for both teams, and a per-player detail page with charts of recent stat lines.
+**An NBA player prop analytics web app that puts live sportsbook lines and recent player performance in one place.**
 
-> **Note for the grader:** The live deployment URL may be inactive at the time of grading. Replit free deployments sleep when not accessed and the Odds API key may have rotated. The instructions below cover everything needed to run the project locally from a clean clone.
+Researching a player prop usually means comparing odds on one site with game logs on another. PropAnalytics pulls both together. It fetches current player prop lines from The Odds API and recent game logs from the NBA Stats endpoints, then calculates how often each player has cleared each line over a chosen window and which way their recent output is trending.
+
+Built by a five-person team in UCCS CS 3300 (Software Engineering), Spring 2026, using Agile Scrum with 1–3 week sprints.
+
+## Features
+
+- **Prop screener:** filter today's player props by prop type, odds range, minimum hit rate and sample window.
+- **Game view:** every available prop for both teams in a matchup, with recent performance alongside each line.
+- **Player pages:** full recent stat history, tonight's lines and a trend chart for each player.
+- **Hit-rate and trend analytics:** how often a player cleared a line over the last N games, including combined stat props, plus short-term trend direction.
+
+## Tech stack
+
+| Layer | Tools |
+| --- | --- |
+| Backend | Python, Flask (blueprints), Flask-SQLAlchemy |
+| Database | SQLite |
+| Data sources | The Odds API (live prop lines), `nba_api` (NBA Stats game logs and player data) |
+| Frontend | Jinja2 templates, JavaScript, Tailwind CSS |
+| Workflow | Git and GitHub, Agile Scrum, Replit for collaborative development and hosting |
+
+## My role
+
+**Jackson McGuire — Full-stack developer and Scrum Master.** I ran sprint planning, task tracking and team coordination, presented our Software Development Report (SDR) briefings, and built features across the Flask backend and the frontend.
+
+> PropAnalytics is a statistics and research tool. It does not place bets or give betting advice.
 
 ---
 
@@ -17,8 +42,8 @@ A Flask-based web application that helps NBA fans evaluate single-game player pr
 ### 2. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/jacksoncolorado/PropAnalytics.git
+cd PropAnalytics
 ```
 
 ### 3. Install dependencies
@@ -38,7 +63,7 @@ The app uses two upstream data sources. Only one of them requires a key.
 | Source | Used for | Key required? | Where to obtain |
 |---|---|---|---|
 | **NBA Stats API** (via `nba_api` package) | Player metadata and historical game logs | **No** — uses the public `stats.nba.com` endpoints | n/a |
-| **The Odds API** | Live game odds and player-prop lines | **Yes** | Sign up for a free account at <https://the-odds-api.com> — the free tier returns 500 requests/month, which is sufficient for grading |
+| **The Odds API** | Live game odds and player-prop lines | **Yes** | Sign up for a free account at <https://the-odds-api.com> — the free tier returns 500 requests/month, which is enough to run the app locally |
 
 ### 5. Configure environment variables
 
